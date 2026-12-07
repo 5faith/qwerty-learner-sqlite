@@ -15,7 +15,9 @@ const apiProxyTarget = process.env.API_PROXY_TARGET || 'http://127.0.0.1:3001'
 // https://vitejs.dev/config/
 export default defineConfig(async ({ mode }) => {
   const latestCommitHash = await new Promise<string>((resolve) => {
-    return getLastCommit((err, commit) => (err ? 'unknown' : resolve(commit.shortHash)))
+    // 无 .git 的构建环境（如 Docker）会返回错误，必须 resolve 兜底值，
+    // 否则 Promise 永远挂起，vite 会在不报错的情况下直接退出且不产出构建结果
+    return getLastCommit((err, commit) => resolve(err || !commit ? 'unknown' : commit.shortHash))
   })
   return {
     plugins: [
