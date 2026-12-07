@@ -1,0 +1,9 @@
+node_modules
+server/node_modules
+build
+data
+test-results
+playwright-report
+.git
+.github
+*.log

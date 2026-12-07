@@ -1,0 +1,16 @@
+version: '3'
+
+services:
+  qwertylearner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '8990:5173'
+    environment:
+      - DATA_DIR=/app/data
+    volumes:
+      # SQLite 数据文件挂载到宿主机，容器重建/升级不会丢失数据
+      - ./data:/app/data
+      # 词库 JSON 挂载到宿主机，修改词库内容无需重新构建镜像
+      - ./public/dicts:/app/build/dicts:ro
