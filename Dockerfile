@@ -9,7 +9,8 @@ RUN npm config set registry https://registry.npmmirror.com
 RUN HUSKY=0 npm install
 
 COPY . .
-RUN npm run build
+# 构建后立即校验产物，避免产物缺失时在最终阶段报晦涩的 COPY --from 错误
+RUN npm run build && test -f build/index.html
 
 # 安装后端依赖（better-sqlite3 为原生模块，在构建阶段完成编译/预编译下载）
 WORKDIR /app/server
